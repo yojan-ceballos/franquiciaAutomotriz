@@ -1,0 +1,31 @@
+version: "3.9"
+
+services:
+  web:
+    build: ./proyecto
+    container_name: franquiciaAutomotriz_django
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - ./proyecto:/usr/src/app
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./proyecto/.env
+    depends_on:
+      - db
+
+  db:
+    image: postgres:15
+    container_name: franquiciaAutomotriz_postgres
+    restart: always
+    environment:
+      POSTGRES_DB: franquicia_db
+      POSTGRES_USER: franquicia_user
+      POSTGRES_PASSWORD: franquicia_pass
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+volumes:
+  postgres_data:
